@@ -172,6 +172,8 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .hero .church{max-width:440px;margin:-6px auto 0;width:92%}
 .verse{margin:4px auto 0;max-width:540px;text-align:center;color:var(--navy);font-size:15.5px;line-height:1.8}
 .verse p{margin:0}
+.verse .vl,.verse .vl > span{display:block}
+@media (min-width:600px){.verse .vl{white-space:nowrap}.verse .vl > span{display:inline}}
 .verse cite{display:block;margin-top:4px;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
 .dday{display:flex;justify-content:center;margin:14px 0 2px}
 .dday b{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;
@@ -226,6 +228,11 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
 /* ---------- 주제 해설 ---------- */
+.invite{padding:38px 22px 34px}
+.essay.invite p{max-width:560px;margin:0 auto 24px;text-align:center;line-height:1.9;text-wrap:balance}
+.essay.invite p > span{display:block;text-wrap:balance}
+.essay.invite .sign{margin:32px auto 0;color:var(--muted)}
+.essay.invite .sign b{margin-left:6px;font-size:20px;color:var(--navy)}
 .essay h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:24px 0 8px;color:var(--navy)}
 .essay h3:first-child{margin-top:0}
 .essay p{margin:0 0 12px;text-align:justify}
@@ -241,6 +248,10 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 /* ---------- 프로그램 ---------- */
 .prog{display:grid;gap:14px}
 .prog .card{margin:0}
+.prog .card.tilt-l,.prog .card.tilt-r{transform:none;background:none;box-shadow:none;isolation:isolate}
+.prog .card.tilt-l::before,.prog .card.tilt-r::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:var(--ivory);box-shadow:var(--shadow);transform:rotate(-.6deg)}
+.prog .card.tilt-r::before{transform:rotate(.5deg)}
+.prog .card.paper::before{background:var(--paper-2)}
 .when{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:var(--sky-l);border-radius:6px;padding:2px 8px;margin-bottom:8px}
 .prog .who{font-size:14.5px;color:var(--muted);margin:6px 0 0}
 .classes{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -262,7 +273,8 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .pg li b{display:block;color:var(--navy)}
 .prog-lead{margin:-6px 0 16px;text-align:center;color:var(--muted);font-size:14.5px}
 .prog > .card,.prog .mini .card{scroll-margin-top:calc(var(--nav-h) + 16px)}
-.prog .card:target{animation:pgHi 2.4s ease-out}
+.prog .card:target,.prog .card:target::before{animation:pgHi 2.4s ease-out}
+.prog .card.tilt-l:target,.prog .card.tilt-r:target{animation:none}
 @keyframes pgHi{0%,35%{box-shadow:0 0 0 4px var(--navy),var(--shadow)}100%{box-shadow:0 0 0 4px rgba(44,62,102,0),var(--shadow)}}
 .back-tt{display:none;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--navy)}
 .back-tt::before{content:"↑ "}
@@ -642,7 +654,7 @@ footer p{margin:0}
       </div>
       <p class="note">입회는 교회 단위로 받아요. 학생은 우리 교회 선생님·교역자께 신청해 주세요.</p>
       <blockquote class="verse">
-        <p>“그의 안에서 건물마다 서로 연결하여 주 안에서 성전이 되어 가고 너희도 성령 안에서 하나님이 거하실 처소가 되기 위하여 그리스도 예수 안에서 함께 지어져 가느니라”</p>
+        <p><span class="vl"><span>“그의 안에서 건물마다 서로 연결하여</span> <span>주 안에서 성전이 되어가고</span></span> <span class="vl"><span>너희도 성령 안에서</span> <span>하나님이 거하실 처소가 되기 위하여</span></span> <span class="vl"><span>그리스도 예수 안에서</span> <span>함께 지어져 가느니라”</span></span></p>
         <cite>에베소서 2:21–22</cite>
       </blockquote>
     </div>
@@ -653,15 +665,15 @@ footer p{margin:0}
 <section class="sec" id="theme" aria-labelledby="theme-h">
   <div class="wrap">
     <div class="sec-head"><h2 class="strip" id="theme-h">초대합니다</h2></div>
-    <article class="card paper essay rv">
+    <article class="card paper essay invite rv">
       <span class="tape t0" aria-hidden="true"></span>
-      <p>반갑습니다. 사랑하는 경남중부지방SFC 운동원 여러분! 1년 만에 다시 중고생대회가 찾아왔습니다. 그동안 평안하셨는지요?</p>
-      <p>오늘날 우리가 살아가는 세상은 개인주의가 팽배하여 함께하기보다 홀로 있는 것을 더 편하게 여기는 시대입니다. 이러한 시대 속에서 신앙마저 각자의 몫으로 여기기 쉽지만, 하나님께서는 우리를 홀로 신앙생활하도록 부르신 것이 아니라 그리스도 안에서 한 몸 된 교회로 부르셨습니다.</p>
-      <p>교회는 서로 다른 사람들이 그리스도 안에서 한 몸을 이루어 함께 하나님을 예배하고, 복음의 사명을 감당하는 공동체입니다. 서로의 모습과 생각은 다를지라도 그 다름이 연합을 가로막는 벽이 아니라, 오히려 서로의 부족함을 채우고 함께 아름다운 공동체를 세워가는 은혜의 조각이 됩니다. 이처럼 우리는 서로를 통해 세워지고, 함께할 때 더욱 온전한 교회로 자라갑니다.</p>
-      <p>이번 대회는 ‘흩어진 성도여, 연합하여 교회로’라는 주제로 모이게 되었습니다. 이번 대회를 통해 하나님께서 우리를 교회로 부르신 의미를 다시금 되새기고, 그리스도 안에서 서로 연결되어 함께 지어져 가는 기쁨을 누리기를 소망합니다.</p>
-      <p>사랑하는 운동원 여러분! 이번 우리의 만남이 단순히 한자리에 모이는 시간을 넘어 서로의 믿음을 돌아보고 세워주며, 교회를 향한 사랑을 더욱 깊이 회복하는 시간이 되기를 바랍니다. 흩어져 있던 우리의 발걸음이 말씀 안에서 하나 되어 하나님께서 우리에게 맡기신 복음의 사명을 함께 감당해 나갑시다.</p>
-      <p>귀한 운동원 여러분을 이번 대회에 초대합니다. 그리스도 안에서 함께 지어져 갈 우리의 만남을 기대하며 기다리겠습니다!</p>
-      <p style="text-align:right;margin:18px 0 0">대회장 <b style="font-size:19px;color:var(--navy)">박해진</b></p>
+      <p><span>반갑습니다.</span><span>사랑하는 경남중부지방SFC 운동원 여러분!</span><span>1년 만에 다시 중고생대회가 찾아왔습니다.</span><span>그동안 평안하셨는지요?</span></p>
+      <p><span>오늘날 우리가 살아가는 세상은 개인주의가 팽배하여 함께하기보다 홀로 있는 것을 더 편하게 여기는 시대입니다.</span><span>이러한 시대 속에서 신앙마저 각자의 몫으로 여기기 쉽지만, 하나님께서는 우리를 홀로&nbsp;신앙생활하도록 부르신 것이 아니라 그리스도 안에서 한 몸 된 교회로 부르셨습니다.</span></p>
+      <p><span>교회는 서로 다른 사람들이 그리스도 안에서 한 몸을 이루어 함께 하나님을 예배하고, 복음의 사명을 감당하는 공동체입니다.</span><span>서로의 모습과 생각은 다를지라도 그 다름이 연합을 가로막는 벽이 아니라, 오히려&nbsp;서로의 부족함을 채우고 함께 아름다운 공동체를 세워가는 은혜의 조각이 됩니다.</span><span>이처럼 우리는 서로를 통해 세워지고, 함께할 때 더욱 온전한 교회로 자라갑니다.</span></p>
+      <p><span>이번 대회는 ‘흩어진 성도여, 연합하여 교회로’라는 주제로 모이게 되었습니다.</span><span>이번 대회를 통해 하나님께서 우리를 교회로 부르신 의미를 다시금 되새기고, 그리스도 안에서 서로 연결되어 함께 지어져 가는 기쁨을 누리기를 소망합니다.</span></p>
+      <p><span>사랑하는 운동원 여러분!</span><span>이번 우리의 만남이 단순히 한자리에 모이는 시간을 넘어 서로의 믿음을 돌아보고 세워주며, 교회를 향한 사랑을 더욱 깊이 회복하는 시간이 되기를 바랍니다.</span><span>흩어져 있던 우리의 발걸음이 말씀 안에서 하나 되어 하나님께서 우리에게 맡기신 복음의 사명을 함께 감당해 나갑시다.</span></p>
+      <p><span>귀한 운동원 여러분을 이번 대회에 초대합니다.</span><span>그리스도 안에서 함께 지어져 갈 우리의 만남을 기대하며 기다리겠습니다!</span></p>
+      <p class="sign">대회장 <b>박해진</b></p>
     </article>
   </div>
 </section>
@@ -726,7 +738,7 @@ footer p{margin:0}
             <li class="ev rest" style="--s:7;--e:7.5"><span class="n">기상 <small>~07:30</small></span></li>
             <li class="ev meal" style="--s:7.5;--e:9"><span class="t">07:30–09:00</span> <span class="n">식사 및 세면</span></li>
             <li class="ev" style="--s:9;--e:10"><span class="t">09:00–10:00</span> <span class="n">조별 모임</span><a class="more" href="#p-group"><span class="sr-only">조별 모임 설명 보기</span></a></li>
-            <li class="ev k" style="--s:10;--e:12"><span class="t">10:00–12:00</span> <span class="n">폐회 경건회 &amp; 클로징 세레모니</span> <span class="sub x" aria-hidden="true">말씀 장민석 목사</span><a class="more" href="#p-close"><span class="sr-only">폐회 경건회 &amp; 클로징 세레모니 설명 보기</span></a></li>
+            <li class="ev k" style="--s:10;--e:12"><span class="t">10:00–12:00</span> <span class="n">폐회 경건회</span> <span class="sub x" aria-hidden="true">말씀 장민석 목사</span><a class="more" href="#p-close"><span class="sr-only">폐회 경건회 설명 보기</span></a></li>
             <li class="blank" style="--s:12;--e:24" aria-hidden="true"></li>
             <li class="deco r" style="--s:14;--e:18" aria-hidden="true"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span><b>조심히 집으로!</b><span>흩어진 성도여, 연합하여 교회로</span></li>
           </ol>
@@ -813,7 +825,7 @@ footer p{margin:0}
       </div>
       <article class="card tilt-r rv" id="p-close">
         <span class="when">4일차 10:00–12:00</span>
-        <h3>폐회 경건회 <span class="muted small">&amp; 클로징 세레모니</span></h3>
+        <h3>폐회 경건회</h3>
         <div class="spk"><img src="jang-ms.webp" width="240" height="240" alt="장민석 목사 사진" loading="lazy"><div><span class="tag">말씀</span><b>장민석 목사</b><span>경남창원지부S.F.C. 책임간사</span></div></div>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
