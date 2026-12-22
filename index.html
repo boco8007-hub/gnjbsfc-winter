@@ -34,14 +34,19 @@ if(!location.hash&&!q&&!/[?&]nointro\b/.test(location.search))document.documentE
 <!-- 웹폰트는 렌더링을 막지 않도록 비동기로 불러와요 -->
 <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<!-- 초대글 글꼴(고운바탕) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"></noscript>
 <link rel="preload" as="image" href="church.webp" imagesrcset="church-660.webp 660w, church.webp 1100w" imagesizes="(max-width: 599px) 220px, (max-width: 959px) 440px, 480px" fetchpriority="high">
 
 <style>
 :root{
   --navy:#2c3e66; --navy-2:#3e5487; --sky:#8fb0d8; --sky-l:#dce8f5; --sky-ll:#eef4fa;
   --pink:#e9c9cc; --pink-l:#f6e6e7; --ivory:#f8f6f1; --paper-2:#fffdf8;
-  --red:#a8403d; --ink:#26314a; --muted:#4b576c; --line:#d9d5ca;
+  --red:#a8403d; --ink:#1f2940; --muted:#414c61; --line:#d9d5ca;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --soft:"Gowun Batang","Nanum Myeongjo",AppleMyungjo,"Noto Serif KR",serif;
   --nav-h:56px;
   --shadow:0 1px 1px rgba(44,62,102,.06),0 6px 18px -6px rgba(44,62,102,.22);
 }
@@ -51,7 +56,7 @@ html{-webkit-text-size-adjust:100%}
 html.smooth{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html.smooth{scroll-behavior:auto}}
 body{
-  margin:0;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.7;
+  margin:0;font-family:var(--sans);color:var(--ink);font-size:17px;line-height:1.75;
   word-break:keep-all;overflow-wrap:break-word;background:#e3eaf1;
   -webkit-font-smoothing:antialiased;
 }
@@ -78,7 +83,7 @@ a{color:var(--navy)}
   -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .chips::-webkit-scrollbar{display:none}
 .chips a{display:flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;text-decoration:none;
-  color:var(--muted);font-weight:600;font-size:15px;border-radius:999px}
+  color:var(--muted);font-weight:600;font-size:16px;border-radius:999px}
 .chips a span{padding:4px 2px;border-bottom:2px solid transparent}
 .chips a:hover{color:var(--navy)}
 .chips a.on{color:var(--navy)}
@@ -88,40 +93,53 @@ a{color:var(--navy)}
 
 /* ---------- 공통 레이아웃 ---------- */
 .wrap{max-width:600px;margin:0 auto;padding:0 18px}
+@media (min-width:800px){.wrap{max-width:756px}}
 section.sec{padding:56px 0 8px;scroll-margin-top:calc(var(--nav-h) + 8px)}
 .sec-head{display:flex;flex-direction:column;align-items:center;margin:0 0 26px;text-align:center}
 .sec-head h2{margin:0;font-size:inherit}
+.sec-head h2.strip{font-size:25px}
+@media (min-width:800px){.sec-head h2.strip{font-size:29px;padding:15px 42px 18px 46px}}
 .sec-head .lbl{width:min(320px,82vw);height:auto}
 .sec-head .lbl.time{width:min(240px,62vw)}
-.sec-sub{margin:10px 0 0;color:var(--muted);font-size:15px}
+.sec-sub{margin:12px 0 0;color:var(--ink);font-size:16.5px;font-weight:500;text-wrap:balance}
+.sec-sub b,.prog-lead b{color:var(--navy);font-weight:800}
 /* 텍스트형 섹션 제목: 찢어진 분홍 종이띠 + 테이프 */
-.strip{position:relative;display:inline-block;margin:0;padding:12px 30px 14px 34px;font-size:22px;font-weight:800;color:var(--navy);
-  letter-spacing:-.01em;line-height:1.35;transform:rotate(-1.2deg);
-  background:url(strip.webp) 96% 88%/146.3% 194% no-repeat}
+.strip{position:relative;display:inline-block;margin:0;padding:13px 34px 15px 38px;font-size:25px;font-weight:800;color:var(--navy);
+  letter-spacing:-.01em;line-height:1.35;isolation:isolate}
+.strip::after{content:"";position:absolute;inset:0;z-index:-1;transform:rotate(-1.2deg);background:url(strip.webp) 96% 88%/146.3% 194% no-repeat}
 .strip::before{content:"";position:absolute;left:-14px;top:-12px;width:54px;height:30px;
   background:url(tape2.webp) center/contain no-repeat;transform:rotate(-24deg);opacity:.95}
 .strip.sm{font-size:16px;padding:8px 22px 10px 26px;font-weight:700}
 .strip.sm::before{width:40px;height:22px;left:-10px;top:-8px}
 
 .card{position:relative;background:var(--ivory);border-radius:4px;box-shadow:var(--shadow);padding:22px 20px;margin:0 0 18px}
-.card.tilt-l{transform:rotate(-.6deg)} .card.tilt-r{transform:rotate(.5deg)}
 .card.paper{background:var(--paper-2)}
+/* 종이(배경)만 살짝 기울이고 글은 반듯하게 */
+.card.tilt-l,.card.tilt-r{background:none;box-shadow:none;isolation:isolate}
+.card.tilt-l::before,.card.tilt-r::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:var(--ivory);box-shadow:var(--shadow);transform:rotate(-.6deg)}
+.card.tilt-r::before{transform:rotate(.5deg)}
+.card.paper::before{background:var(--paper-2)}
 .tape{position:absolute;pointer-events:none;width:86px;height:32px;top:-14px;left:50%;margin-left:-43px;
   background:url(tape1.webp) center/contain no-repeat;transform:rotate(-3deg);opacity:.92}
 .tape.t0{background-image:url(tape0.webp);width:44px;height:40px;left:12px;margin:0;top:-16px;transform:rotate(4deg)}
 .tape.t2{background-image:url(tape2.webp)}
 .tape.t3{background-image:url(tape3.webp);left:auto;right:14px;margin:0;transform:rotate(6deg)}
-.card h3,.card h4{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.35}
-.card p{margin:0 0 10px;font-size:15.5px} .card p:last-child{margin-bottom:0}
+.card h3,.card h4{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.35}
+.card p{margin:0 0 10px;font-size:17px} .card p:last-child{margin-bottom:0}
 .muted{color:var(--muted)}
+.card p,.card li{text-wrap:pretty}
+.main-sp p{text-wrap:wrap}
+/* 본문 강조 */
+.card p b,.card li b,.foot b{font-weight:700;color:var(--navy)}
+.card p .warn,.card li .warn{font-weight:800}
 .nw{white-space:nowrap}
-.small{font-size:14px}
+.small{font-size:15.5px}
 .warn{color:var(--red);font-weight:700}
 mark{background:linear-gradient(transparent 50%,var(--pink) 50%);color:inherit;padding:0 2px}
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;
-  font:inherit;font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);
+  font:inherit;font-weight:700;font-size:16.5px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);
   background:var(--navy);color:#fff;line-height:1.2;text-align:center;transition:transform .15s,background .15s}
 .btn:hover{background:var(--navy-2)}
 .btn:active{transform:translateY(1px)}
@@ -129,7 +147,7 @@ mark{background:linear-gradient(transparent 50%,var(--pink) 50%);color:inherit;p
 .btn.ghost:hover{background:var(--sky-ll)}
 .btn.soft{background:var(--sky-l);border-color:var(--sky-l);color:var(--navy)}
 .btn.soft:hover{background:#cddff1}
-.btn.sm{min-height:44px;padding:0 12px;font-size:14.5px;border-radius:10px}
+.btn.sm{min-height:44px;padding:0 12px;font-size:15.5px;border-radius:10px}
 .btn svg{width:18px;height:18px;flex:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns.full>.btn{flex:1 1 140px}
@@ -170,26 +188,29 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 @keyframes inHint{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){html.intro .tpw{display:none}html.intro *{animation:none!important}html.intro .intro-hint{display:none}}
 .hero .church{max-width:440px;margin:-6px auto 0;width:92%}
-.verse{margin:4px auto 0;max-width:540px;text-align:center;color:var(--navy);font-size:15.5px;line-height:1.8}
+.verse{margin:4px auto 0;max-width:540px;text-align:center;color:var(--navy);font-size:17px;font-weight:600;line-height:1.85;letter-spacing:-.01em}
 .verse p{margin:0}
 .verse .vl,.verse .vl > span{display:block}
 @media (min-width:600px){.verse .vl{white-space:nowrap}.verse .vl > span{display:inline}}
-.verse cite{display:block;margin-top:4px;font-style:normal;font-size:14px;color:var(--muted);font-weight:600}
+.verse cite{display:block;margin-top:8px;font-style:normal;font-size:15.5px;color:var(--navy-2);font-weight:800}
 .dday{display:flex;justify-content:center;margin:14px 0 2px}
 .dday b{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;
-  font-size:16px;font-weight:700;box-shadow:0 6px 14px -6px rgba(44,62,102,.55);letter-spacing:-.01em}
+  font-size:17.5px;font-weight:700;box-shadow:0 6px 14px -6px rgba(44,62,102,.55);letter-spacing:-.01em}
 .dday b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);flex:none}
 .info{margin:16px auto 0;max-width:560px;width:100%}
 .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px}
-.info dt{font-weight:800;color:var(--navy);font-size:14.5px;padding-top:2px;white-space:nowrap}
+.info dt{font-weight:800;color:var(--navy);font-size:16.5px;padding-top:2px;white-space:nowrap}
 .info dd{margin:0}
-.info dd .muted{display:block;font-size:14px}
+.info dd > b{font-weight:800;color:var(--navy);font-size:18px;letter-spacing:-.02em}
+.info dd .muted{display:block;font-size:15.5px}
 .fees-inline{display:flex;flex-wrap:wrap;gap:4px 12px}
 .hero .btns{margin:16px auto 0;max-width:560px;width:100%}
-.hero .note{max-width:560px;margin:12px auto 0;text-align:center;font-size:14.5px;color:var(--muted);
-  background:rgba(255,255,255,.55);border-radius:10px;padding:10px 14px}
+.hero .note{max-width:560px;margin:12px auto 0;text-align:center;font-size:15.5px;color:var(--ink);text-wrap:balance;
+  background:rgba(255,255,255,.72);border-radius:10px;padding:10px 14px}
+.hero .note span{display:inline-block}
+.hero .note b{color:var(--navy);font-weight:800}
 .hero-text{display:flex;flex-direction:column}
-.hero-text .verse{margin-top:22px}
+.hero-text .verse{margin-top:26px}
 /* 모바일 첫 화면: 일러스트를 줄이고 정보 카드를 위로 */
 @media (max-width:599px){
   .hero{padding:14px 0 32px}
@@ -210,10 +231,10 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
   .hero-text{grid-column:2}
   .hero .church{max-width:480px}
   .hero-top{text-align:left}
-  .dday{justify-content:flex-start}
-  .hero-text .verse{order:-1;text-align:left;margin:4px 0 0}
-  .hero .note{text-align:left}
+  .dday{margin:16px 0 8px}
+  .hero-text .verse{order:-1;margin:0 auto 6px;font-size:16.5px}
 }
+@media (min-width:1100px){.hero-text .verse{font-size:18.5px}}
 /* 눈 */
 .snow{position:absolute;inset:0;pointer-events:none;z-index:0}
 .snow::before,.snow::after{content:"";position:absolute;inset:-200px 0 0 0;
@@ -228,11 +249,15 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
 /* ---------- 주제 해설 ---------- */
-.invite{padding:38px 22px 34px}
-.essay.invite p{max-width:560px;margin:0 auto 24px;text-align:center;line-height:1.9;text-wrap:balance}
+.invite{padding:42px 16px 38px}
+.essay.invite p{max-width:640px;margin:0 auto 28px;text-align:center;font-family:var(--soft);font-size:17.5px;line-height:2;letter-spacing:-.015em;-webkit-text-stroke:.2px currentColor;text-wrap:balance}
+.essay.invite p b{font-weight:700;color:var(--navy);white-space:nowrap}
+.essay.invite p b.wr{white-space:normal}
+@media (min-width:800px){.essay.invite p{font-size:19px}}
+@media (max-width:380px){.essay.invite p{font-size:16.5px}}
 .essay.invite p > span{display:block;text-wrap:balance}
 .essay.invite .sign{margin:32px auto 0;color:var(--muted)}
-.essay.invite .sign b{margin-left:6px;font-size:20px;color:var(--navy)}
+.essay.invite .sign b{margin-left:6px;font-size:23px;color:var(--navy)}
 .essay h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:24px 0 8px;color:var(--navy)}
 .essay h3:first-child{margin-top:0}
 .essay p{margin:0 0 12px;text-align:justify}
@@ -248,12 +273,8 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 /* ---------- 프로그램 ---------- */
 .prog{display:grid;gap:14px}
 .prog .card{margin:0}
-.prog .card.tilt-l,.prog .card.tilt-r{transform:none;background:none;box-shadow:none;isolation:isolate}
-.prog .card.tilt-l::before,.prog .card.tilt-r::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:4px;background:var(--ivory);box-shadow:var(--shadow);transform:rotate(-.6deg)}
-.prog .card.tilt-r::before{transform:rotate(.5deg)}
-.prog .card.paper::before{background:var(--paper-2)}
-.when{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:var(--sky-l);border-radius:6px;padding:2px 8px;margin-bottom:8px}
-.prog .who{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.when{display:inline-block;font-size:14.5px;font-weight:700;color:var(--navy);background:var(--sky-l);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.prog .who{font-size:16px;color:var(--muted);margin:6px 0 0}
 .classes{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .classes li{display:flex;flex-wrap:wrap;gap:2px 10px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid #ece8de;font-size:15px}
 .classes li b{color:var(--navy);min-width:7.5em}
@@ -262,34 +283,45 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .topics li b{display:block;color:var(--navy);font-size:15px}
 .topics .tp-nm{display:block;font-weight:600;color:var(--ink)}
 .topics .tp-org{display:block;font-size:13px;color:var(--muted)}
-.callout{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--pink-l);border-left:4px solid var(--pink);font-size:15px}
+.card .callout{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:var(--pink-l);border-left:4px solid var(--pink);font-size:16.5px}
 .elective{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .elective .btn{flex:1 1 220px}
 .elective .btn[aria-disabled="true"]{background:#e4e7ec;border-color:#d3d8e0;color:#5b667a;cursor:not-allowed}
 .elective .left{font-size:14px;font-weight:700;color:var(--navy)}
 .elective .left:empty{display:none}
 .pg{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.pg li{background:#fff;border-radius:8px;border:1px solid #ece8de;padding:10px 12px;font-size:15px}
+.pg li{background:#fff;border-radius:8px;border:1px solid #ece8de;padding:10px 12px;font-size:17px}
 .pg li b{display:block;color:var(--navy)}
-.prog-lead{margin:-6px 0 16px;text-align:center;color:var(--muted);font-size:14.5px}
+.lec{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+.lec > li{background:#fff;border:1px solid #ece8de;border-radius:10px;padding:18px 16px}
+.lec .spk{margin:0 0 14px}
+.lec .spk .tag{font-size:16px;font-weight:800;padding:3px 13px}
+@media (min-width:800px){.lec > li{padding:22px 24px}}
+.prog-lead{margin:-6px 0 20px;text-align:center;color:var(--ink);font-weight:500;text-wrap:balance;font-size:16.5px}
 .prog > .card,.prog .mini .card{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .prog .card:target,.prog .card:target::before{animation:pgHi 2.4s ease-out}
 .prog .card.tilt-l:target,.prog .card.tilt-r:target{animation:none}
 @keyframes pgHi{0%,35%{box-shadow:0 0 0 4px var(--navy),var(--shadow)}100%{box-shadow:0 0 0 4px rgba(44,62,102,0),var(--shadow)}}
-.back-tt{display:none;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.back-tt{display:none;margin-top:12px;font-size:15px;font-weight:700;color:var(--navy)}
 .back-tt::before{content:"↑ "}
 .card:target .back-tt{display:inline-block}
-.spk{display:flex;align-items:center;gap:14px;margin-top:10px}
-.spk img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(44,62,102,.25)}
-.spk b{display:block;font-size:18px;font-weight:800;color:var(--ink)}
-.spk span:not(.tag){display:block;font-size:14px;color:var(--muted)}
-.spk .tag,.praise .tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--pink-l);border-radius:999px;padding:1px 10px;margin-bottom:3px}
+.spk{display:flex;align-items:center;gap:18px;margin-top:16px}
+.spk + .callout{margin-top:18px}
+.spk img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(44,62,102,.25)}
+.spk b{display:block;font-size:21px;font-weight:800;color:var(--ink)}
+@media (min-width:800px){.spk{gap:24px}.spk img{width:132px;height:132px}.spk b{font-size:23px}}
+.prog,.mini,.lec{grid-template-columns:minmax(0,1fr)}
+.spk > div{min-width:0}
+@media (max-width:345px){.spk{gap:12px}.spk img{width:84px;height:84px}}
+.card .spk b{color:var(--ink);font-weight:800}
+.spk span:not(.tag){display:block;font-size:16px;color:var(--muted)}
+.spk .tag,.praise .tag{display:inline-block;font-size:14.5px;font-weight:700;color:var(--navy);background:var(--pink-l);border-radius:999px;padding:1px 10px;margin-bottom:3px}
 .prog .main-sp{margin-top:14px}
 .prog .team{display:block;width:100%;height:auto;margin-top:10px;border:5px solid #fff;border-radius:6px;box-shadow:var(--shadow)}
 .praise{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:14px;padding:10px 12px;background:#fff;border-radius:8px;border:1px solid #ece8de}
 .praise .tag{margin:0}
-.praise b{font-size:16px;color:var(--ink)}
-.praise span:not(.tag){font-size:13.5px;color:var(--muted)}
+.praise b{font-size:18px;color:var(--ink)}
+.praise span:not(.tag){font-size:15.5px;color:var(--muted)}
 .prog .sp-grid{margin-top:12px}
 .prog .sp-grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}
 @media (max-width:519px){.prog .g3 .sp{padding:12px 4px 10px}.prog .g3 .sp img{width:64px;height:64px}.prog .g3 .sp .nm{font-size:15px}.prog .g3 .sp .org{font-size:12.5px}}
@@ -301,16 +333,16 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 @media (min-width:720px){.sl-grid{grid-template-columns:1fr 1fr}}
 .sl-g:last-child:nth-child(odd){grid-column:1/-1}
 .sl-g{background:#fff;border:1px solid #ece8de;border-radius:10px;padding:14px 14px 10px}
-.sl-g h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px;font-weight:800;color:var(--navy)}
-.sl-g h3 .when{margin:0;font-size:12px}
+.sl-g h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:19.5px;font-weight:800;color:var(--navy)}
+.sl-g h3 .when{margin:0;font-size:13.5px}
 .sl-g ol{list-style:none;margin:0;padding:0}
 .sl-g li{position:relative;padding:7px 0 7px 22px;border-top:1px dashed rgba(44,62,102,.15);line-height:1.4}
 .sl-g li:first-child{border-top:0}
 .sl-g li::before{content:"♪";position:absolute;left:2px;top:7px;color:var(--pink);font-weight:800;filter:saturate(2.5) brightness(.85)}
-.sl-g li b{display:block;font-size:15.5px;font-weight:700;color:var(--ink);word-break:keep-all}
+.sl-g li b{display:block;font-size:17px;font-weight:700;color:var(--ink);word-break:keep-all}
 .sl-g li b i{font-style:normal;color:var(--muted);font-weight:500;margin:0 2px}
-.sl-g li span{display:block;font-size:13px;color:var(--muted)}
-.sl-link{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--navy)}
+.sl-g li span{display:block;font-size:14.5px;color:var(--muted)}
+.sl-link{margin-left:auto;font-size:15.5px;font-weight:700;color:var(--navy)}
 .el-fix{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 4px;padding:10px 12px;border-radius:8px;background:var(--pink-l);border:1px solid var(--pink);font-size:15px;color:var(--ink)}
 .el-fix b{font-size:13px;font-weight:800;color:#fff;background:var(--navy);border-radius:5px;padding:1px 8px}
 .el-fix em{font-style:normal;font-weight:800;color:var(--navy)}
@@ -319,10 +351,10 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .sp-div{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-size:13.5px;font-weight:800;color:var(--navy)}
 .sp-div + .sp-grid{margin-bottom:16px}
 .sp-div::before,.sp-div::after{content:"";flex:1;border-top:2px dashed rgba(44,62,102,.3)}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini .card{padding:16px 14px}
-.mini .card h3{font-size:18px}
-.mini .card p{font-size:14.5px}
+.mini{display:grid;gap:14px}
+.mini .card{padding:20px 20px}
+.mini .card h3{font-size:21px}
+.mini .card p{font-size:16.5px}
 .with-av{display:flex;align-items:center;gap:8px}
 .mini .with-av{flex-direction:column;align-items:flex-start;gap:6px}
 .av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(44,62,102,.28)}
@@ -332,9 +364,9 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 /* ---------- 강사 ---------- */
 .main-sp{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
 .main-sp img{width:120px;height:auto;border-radius:4px;box-shadow:0 4px 12px -4px rgba(0,0,0,.3);transform:rotate(-2deg);border:5px solid #fff}
-.main-sp .role{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:6px}
-.main-sp h3{font-size:24px;margin:0}
-.main-sp p{margin:4px 0 0;font-size:15px}
+.main-sp .role{display:inline-block;font-size:14.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.main-sp h3{font-size:27px;margin:0}
+.main-sp p{margin:4px 0 0;font-size:16.5px}
 @media (min-width:480px){.main-sp{grid-template-columns:150px 1fr}.main-sp img{width:150px}}
 .sp-group{margin:28px 0 12px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy);display:flex;align-items:center;gap:8px}
 .sp-group::after{content:"";flex:1;height:1px;background:rgba(44,62,102,.22)}
@@ -349,7 +381,7 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 /* ---------- 시간표: 4일 한 장 (시간 비례 높이) ---------- */
 .tt-card{padding:20px 5px 16px}
 @media (max-width:1023px){#timetable .wrap{padding:0 12px}#tt-board .ev{padding:2px 3px}#tt-board .ev .t{line-height:1.1}#tt-board .ev .n{line-height:1.15;margin-top:0}#tt-board .ev .sub,#tt-board .ev .n small{display:none}}
-.board{--hr:52px;--H:50px;--ax:22px;--rows:17;display:grid;grid-template-columns:var(--ax) repeat(4,minmax(0,1fr));gap:0 2px;position:relative}
+.board{--hr:54px;--H:50px;--ax:22px;--rows:17;display:grid;grid-template-columns:var(--ax) repeat(4,minmax(0,1fr));gap:0 2px;position:relative}
 .axis{position:relative;height:calc(var(--H) + var(--rows) * var(--hr))}
 .axis span{position:absolute;right:3px;top:calc(var(--H) + (var(--s) - 7) * var(--hr));transform:translateY(-50%);
   font-size:12px;line-height:1;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -364,8 +396,8 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .ev{position:absolute;left:0;right:0;top:calc((var(--s) - 7) * var(--hr) + 1px);height:calc((var(--e) - var(--s)) * var(--hr) - 3px);
   overflow:hidden;border-radius:6px;padding:3px;background:#fff;border:1px solid #e3dfd3;
   font-size:12px;line-height:1.18;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}
-.ev .t{display:block;font-size:12px;font-weight:500;color:#5d6880;font-variant-numeric:tabular-nums;letter-spacing:-.05em;white-space:nowrap}
-.ev .n{display:block;margin-top:1px;font-size:13px;font-weight:800;color:#16223d;letter-spacing:-.03em}
+.ev .t{display:block;font-size:12px;font-weight:600;color:#4a556c;font-variant-numeric:tabular-nums;letter-spacing:-.05em;white-space:nowrap}
+.ev .n{display:block;margin-top:1px;font-size:13.5px;font-weight:800;color:#16223d;letter-spacing:-.03em}
 .ev .n small{font-size:12px;font-weight:500;color:var(--muted)}
 .ev .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:3px;padding-top:3px;border-top:1px solid rgba(44,62,102,.14);color:#5d6880;font-weight:400}
 .ev .sub.x{display:none}
@@ -376,16 +408,17 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .ev .more{position:absolute;inset:0;border-radius:6px}
 .deco{position:absolute;left:3px;right:3px;top:calc((var(--s) - 7) * var(--hr) + 1px);height:calc((var(--e) - var(--s)) * var(--hr) - 3px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 4px;text-align:center;
-  background:rgba(255,253,248,.92);border:1.5px dashed var(--pink);border-radius:10px;color:var(--navy);word-break:keep-all;line-height:1.3}
+  isolation:isolate;color:var(--navy);word-break:keep-all;line-height:1.3}
 .pg .umug{display:block;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--sky-ll);color:var(--navy);font-size:14.5px}
 .pg .umug em{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:4px;background:var(--navy);color:#fff;font-style:normal;font-size:12.5px;font-weight:800}
+.deco::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,253,248,.92);border:1.5px dashed var(--pink);border-radius:10px}
 .blank{position:absolute;left:0;right:0;top:calc((var(--s) - 7) * var(--hr) + 1px);height:calc((var(--e) - var(--s)) * var(--hr) - 1px);background:var(--paper-2)}
 .day.today .blank{background:linear-gradient(rgba(233,201,204,.28),rgba(233,201,204,.28)),var(--paper-2);left:2px;right:2px}
 .deco .di{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink-l);flex:none}
 .deco .di svg{width:20px;height:20px}
 .deco b{font-size:13px;font-weight:800;letter-spacing:-.03em}
 .deco span{font-size:11px;color:var(--muted);letter-spacing:-.03em}
-.deco.l{transform:rotate(-1.5deg)}.deco.r{transform:rotate(1.5deg)}
+.deco.l::before{transform:rotate(-1.5deg)}.deco.r::before{transform:rotate(1.5deg)}
 .ev .more::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;
   background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 3.5v7M3.5 7h7' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .ev .more:focus-visible{outline:3px solid var(--navy);outline-offset:1px}
@@ -395,7 +428,8 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .now-line{position:absolute;left:-2px;right:-2px;height:2px;background:var(--red);z-index:2;pointer-events:none;
   top:calc((var(--s) - 7) * var(--hr))}
 .now-line::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
-.tt-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.tt-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.card .tt-legend{font-size:15px}
 .tt-legend .lg::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:#fff;border:1px solid #e3dfd3}
 .tt-legend .lg.k::before{background:#dfe8f5;border-color:#c3d3ea;border-left:3px solid var(--navy)}
 .tt-legend .lg.meal::before{background:var(--pink-l);border-color:#eed9db}
@@ -410,18 +444,18 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 @media (min-width:1024px){
   .wrap.wide{max-width:1000px}
   .tt-card{padding:26px 22px 20px}
-  .board{--hr:52px;--H:54px;--ax:46px;gap:0 8px}
-  .axis span{font-size:13px;right:8px}
-  .day h3{font-size:16px;flex-direction:row;gap:8px}
-  .day h3 .dd{font-size:14px}
+  .board{--hr:60px;--H:58px;--ax:46px;gap:0 8px}
+  .axis span{font-size:14px;right:8px}
+  .day h3{font-size:18px;flex-direction:row;gap:8px}
+  .day h3 .dd{font-size:15.5px}
   .day h3 .today-b{margin:0}
   .ev{padding:3px 9px;font-size:14px;line-height:1.3;letter-spacing:-.01em}
-  .ev .t{display:inline;font-size:12.5px;letter-spacing:0;margin-right:5px}
-  .ev .n{display:inline;font-size:15px}
+  .ev .t{font-size:13.5px;font-weight:600;letter-spacing:0}
+  .ev .n{margin-top:0;font-size:16.5px;line-height:1.25}
   .ev .n small{font-size:13px}
-  .ev .sub,.ev .sub.x{display:-webkit-box;-webkit-line-clamp:6;font-size:12.5px;line-height:1.35;margin-top:2px;padding-top:2px}
+  .ev .sub,.ev .sub.x{display:-webkit-box;-webkit-line-clamp:5;font-size:14px;line-height:1.4;margin-top:4px;padding-top:4px;color:#3f4a61}
   .ev.k{border-left-width:3px}
-  .deco{gap:10px;left:14px;right:14px}.deco .di{width:56px;height:56px}.deco .di svg{width:30px;height:30px}.deco b{font-size:19px}.deco span{font-size:13.5px}
+  .deco{gap:10px;left:14px;right:14px}.deco .di{width:56px;height:56px}.deco .di svg{width:30px;height:30px}.deco b{font-size:20px}.deco span{font-size:15px}
   .ev:has(.more) .sub{padding-right:20px}
   .ev .more::after{width:18px;height:18px;right:6px;bottom:6px;background-size:18px}
   .tn{grid-template-columns:1fr 1fr;margin:0}
@@ -430,22 +464,24 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 
 /* ---------- 입회 ---------- */
 .fees{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fees li{background:var(--ivory);border-radius:6px;box-shadow:var(--shadow);padding:14px 6px;text-align:center}
-.fees li:nth-child(1){transform:rotate(-1deg);border-top:5px solid var(--sky)}
-.fees li:nth-child(2){border-top:5px solid var(--pink)}
-.fees li:nth-child(3){transform:rotate(1deg);border-top:5px solid #c9d6c3}
-.fees .n{display:block;font-size:14px;font-weight:700;color:var(--muted)}
-.fees .p{display:block;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3;margin-top:4px}
-.fees .s{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fees li{position:relative;isolation:isolate;padding:20px 6px 15px;text-align:center}
+.fees li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ivory);border-radius:6px;box-shadow:var(--shadow);border-top:6px solid var(--pink)}
+.fees li:nth-child(1)::before{transform:rotate(-1deg);border-top-color:var(--sky)}
+.fees li:nth-child(3)::before{transform:rotate(1deg);border-top-color:#c9d6c3}
+.fees .n{display:block;font-size:15.5px;font-weight:700;color:var(--muted)}
+.fees .p{display:block;font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3;margin-top:4px}
+.fees .s{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+@media (max-width:420px){.fees .p{font-size:18.5px}.fees .n{font-size:14.5px;letter-spacing:-.03em}}
 @media (max-width:370px){.fees .p{font-size:17px}}
-.foot{font-size:14px;color:var(--muted);margin:0 0 18px;padding-left:2px}
+.foot{font-size:15.5px;font-weight:500;color:var(--ink);margin:0 0 18px;padding-left:2px}
 .period{display:flex;gap:12px;align-items:flex-start}
 .period .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sky-l);display:flex;align-items:center;justify-content:center;color:var(--navy)}
 .step{position:relative;padding-top:30px}
-.step-badge{position:absolute;top:-14px;left:16px;font-weight:800;font-size:15px;letter-spacing:.08em;line-height:1.9;color:var(--navy);
-  background:var(--pink);padding:1px 14px;transform:rotate(-2deg);box-shadow:0 2px 4px rgba(0,0,0,.08)}
-.step.two .step-badge{background:var(--sky-l)}
-.step > h3{font-size:22px;margin-bottom:14px}
+.step-badge{position:absolute;top:-14px;left:16px;font-weight:800;font-size:16px;letter-spacing:.08em;line-height:1.9;color:var(--navy);
+  padding:1px 16px;isolation:isolate}
+.step-badge::before,.pray .no::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pink);transform:rotate(-2deg);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.step.two .step-badge::before{background:var(--sky-l)}
+.step > h3{font-size:25px;margin-bottom:14px}
 .substeps{list-style:none;counter-reset:s;margin:0;padding:0}
 .substeps > li{counter-increment:s;position:relative;padding:0 0 22px 40px}
 .substeps > li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
@@ -453,41 +489,42 @@ html.intro .intro-hint{display:block;animation:inHint calc(4.2s * var(--intro-sp
 .substeps > li::after{content:"";position:absolute;left:13px;top:32px;bottom:6px;border-left:2px dotted rgba(44,62,102,.3)}
 .substeps > li:last-child{padding-bottom:0}
 .substeps > li:last-child::after{display:none}
-.substeps h4{margin:0 0 6px;font-size:17.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.5}
-.substeps p{margin:0 0 8px;font-size:15px}
+.substeps h4{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.5}
+.substeps p{margin:0 0 8px;font-size:16.5px}
 .rules{border:1px solid #e6e1d4;border-radius:10px;background:#fff}
 .rules summary{cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;font-weight:700;color:var(--navy);list-style:none}
 .rules summary::-webkit-details-marker{display:none}
 .rules summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
 .rules[open] summary::after{transform:rotate(-135deg)}
-.rules ol{margin:0;padding:0 14px 14px 34px;font-size:14.5px}
+.rules ol{margin:0;padding:0 14px 14px 34px;font-size:16px}
 .rules ol li{margin:0 0 6px}
-.code{display:block;font-family:inherit;background:var(--sky-ll);border:1px solid #d3e0ee;border-radius:8px;padding:10px 12px;font-size:14.5px;font-weight:600;color:var(--navy);word-break:break-all;margin:6px 0 8px}
+.code{display:block;font-family:inherit;background:var(--sky-ll);border:1px solid #d3e0ee;border-radius:8px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--navy);word-break:break-all;margin:6px 0 8px}
 .helper{margin:10px 0 0;padding:14px;border-radius:10px;background:#fff;border:1.5px dashed var(--sky)}
-.helper .h-title{font-weight:800;font-size:15px;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.helper .h-title{font-weight:800;font-size:16.5px;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:6px}
 .field{display:block;margin:0 0 10px}
-.field > span{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field > span{display:block;font-size:15px;font-weight:700;color:var(--muted);margin-bottom:4px}
 .field input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1.5px solid #cfd6e0;border-radius:10px;background:#fff;color:var(--ink)}
 .field input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(143,176,216,.45)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.total{font-size:15px;margin:-2px 0 10px;color:var(--navy);font-weight:700}
-.preview-l{font-size:13.5px;font-weight:700;color:var(--muted);margin:0}
+.total{font-size:16px;margin:-2px 0 10px;color:var(--navy);font-weight:700}
+.preview-l{font-size:15px;font-weight:700;color:var(--muted);margin:0}
 .addr-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px}
 .addr-row .v{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:.01em}
 .acct{background:#fff;border:1px solid #e6e1d4;border-radius:10px;padding:12px 14px;margin:6px 0 8px}
-.acct .bank{font-size:14px;color:var(--muted);font-weight:700}
-.acct .no{display:block;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.acct .holder{font-size:14px;color:var(--muted)}
+.acct .bank{font-size:16px;color:var(--muted);font-weight:700}
+.acct .no{display:block;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.acct .holder{font-size:15.5px;color:var(--muted)}
 .rates{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;border:0;padding:0}
-.rates legend{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:4px;padding:0}
+.rates legend{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:4px;padding:0}
 .rates label{position:relative}
 .rates input{position:absolute;opacity:0;width:1px;height:1px}
-.rates label span{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #cfd6e0;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
+.rates label span{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid #cfd6e0;font-size:15.5px;font-weight:700;cursor:pointer;background:#fff}
 .rates input:checked + span{border-color:var(--navy);background:var(--navy);color:#fff}
 .rates input:focus-visible + span{outline:3px solid var(--navy);outline-offset:2px}
-.sum{font-size:22px;font-weight:800;color:var(--navy);margin:2px 0 0}
-.sum small{font-size:13.5px;color:var(--muted);font-weight:600;display:block}
-ul.dots{margin:0 0 10px;padding-left:20px;font-size:15px}
+.sum{font-size:25px;font-weight:800;color:var(--navy);margin:2px 0 0}
+.sum small{font-size:15px;color:var(--muted);font-weight:600;display:block}
+.helper .sum{font-size:25px;margin:2px 0 0;line-height:1.5}
+ul.dots{margin:0 0 10px;padding-left:20px;font-size:17px}
 ul.dots li{margin:0 0 6px}
 
 /* ---------- 생활안내 ---------- */
@@ -495,14 +532,15 @@ ul.dots li{margin:0 0 6px}
 .guide .card h3 .ic{width:30px;height:30px;border-radius:50%;background:var(--sky-l);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .guide .card h3 .ic svg{width:17px;height:17px}
 .items{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 10px;padding:0}
-.items li{background:#fff;border:1px solid #e3ded2;border-radius:999px;padding:4px 12px;font-size:14.5px;font-weight:600}
+.items li{background:#fff;border:1px solid #e3ded2;border-radius:999px;padding:4px 12px;font-size:17px;font-weight:600}
 
 /* ---------- 오시는 길 ---------- */
-.place .nm{font-size:19px;font-weight:800;color:var(--navy);margin:0}
+.place .nm{font-size:22px;font-weight:800;color:var(--navy);margin:0}
 .place .ad{margin:2px 0 14px;color:var(--muted)}
 .spots{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.spots li{background:#fff;border:1px solid #e6e1d4;border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}
-.spots li b{display:block;font-size:13px;color:var(--muted)}
+.spots li{background:#fff;border:1px solid #e6e1d4;border-radius:10px;padding:10px 12px;font-size:16.5px;line-height:1.45}
+.spots li:last-child:nth-child(odd){grid-column:1/-1}
+.spots li b{display:block;font-size:14.5px;color:var(--muted)}
 .spots li span{font-weight:700;color:var(--navy)}
 .place .ent{margin:14px 0 0}
 .smap{margin:0 0 18px}
@@ -551,9 +589,9 @@ ul.dots li{margin:0 0 6px}
 /* ---------- 기도제목 ---------- */
 .pray .card{padding-top:26px}
 .pray .no{position:absolute;top:-16px;left:16px;font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--navy);line-height:1;
-  background:var(--pink);padding:7px 12px 6px;transform:rotate(-3deg)}
+  isolation:isolate;padding:8px 14px 7px}
 .pray ul{margin:6px 0 0;padding-left:18px}
-.pray li{margin:0 0 8px;font-size:15.5px}
+.pray li{margin:0 0 8px;font-size:17px}
 .pray li::marker{color:var(--sky)}
 
 /* ---------- 문의 ---------- */
@@ -561,15 +599,15 @@ ul.dots li{margin:0 0 6px}
 .contacts li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .contacts li:last-child{border-bottom:0}
 .kk-box{margin:16px 0 8px;text-align:center}
-.kk-box p{margin:0 0 8px;font-size:14.5px;color:var(--muted)}
+.kk-box p{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
 .btn.kk{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#fee500;color:#191600;border-color:#fee500;font-weight:800}
 .btn.kk:hover{background:#f5dc00;border-color:#f5dc00}
-.contacts .r{display:block;font-size:13px;color:var(--muted);font-weight:700}
-.contacts .nm{font-weight:800}
-.contacts .ph{display:block;font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.contacts .r{display:block;font-size:14.5px;color:var(--muted);font-weight:700}
+.contacts .nm{font-weight:800;font-size:18.5px;color:var(--ink)}
+.contacts .ph{display:block;font-size:17px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
 
 /* ---------- 푸터 ---------- */
-footer{padding:40px 18px 120px;text-align:center;color:var(--muted);font-size:14px}
+footer{padding:40px 18px 120px;text-align:center;color:var(--muted);font-size:15px}
 footer img{width:190px;margin:0 auto 10px}
 footer p{margin:0}
 
@@ -580,7 +618,7 @@ footer p{margin:0}
 @media (min-width:900px){.cta{display:none}}
 @media (prefers-reduced-motion:reduce){.cta{transition:none}}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,20px);opacity:0;
-  background:rgba(38,49,74,.95);color:#fff;padding:10px 18px;border-radius:999px;font-size:14.5px;font-weight:600;pointer-events:none;
+  background:rgba(38,49,74,.95);color:#fff;padding:10px 18px;border-radius:999px;font-size:15.5px;font-weight:600;pointer-events:none;
   transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -589,7 +627,7 @@ footer p{margin:0}
 .js .rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none;transition:none}}
 @media print{.topnav,.cta,.toast,.snow{display:none}.js .rv{opacity:1;translate:none}}
-@media (min-width:1024px){.card > h3{font-size:22px}.step > h3{font-size:24px}}
+@media (min-width:800px){.card > h3{font-size:25px}.step > h3{font-size:27px}.card{padding:28px 30px}.mini .card h3{font-size:25px}.mini .card{padding:28px 30px}.sp-grid .sp{padding:20px}}
 </style>
 </head>
 <body>
@@ -641,10 +679,10 @@ footer p{margin:0}
       <div class="card info tilt-r">
         <span class="tape" aria-hidden="true"></span>
         <dl>
-          <dt>일시</dt><dd>2027. 1. 19(화) – 22(금) <span class="muted">3박 4일</span></dd>
-          <dt>장소</dt><dd>창원 가음정교회당 <span class="muted">경남 창원시 성산구 가음정로23번길 33</span></dd>
-          <dt>주강사</dt><dd>주영범 목사 <span class="muted">괴정제일교회 담임</span></dd>
-          <dt>찬양</dt><dd>브라가 찬양팀</dd>
+          <dt>일시</dt><dd><b>2027. 1. 19(화) – 22(금)</b> <span class="muted">3박 4일</span></dd>
+          <dt>장소</dt><dd><b>창원 가음정교회당</b> <span class="muted">경남 창원시 성산구 가음정로23번길 33</span></dd>
+          <dt>주강사</dt><dd><b>주영범 목사</b> <span class="muted">괴정제일교회 담임</span></dd>
+          <dt>찬양</dt><dd><b>브라가 찬양팀</b></dd>
           <dt>입회비</dt><dd><span class="fees-inline"><span>선입회 <b>8만 5천원</b></span><span>당일입회 <b>9만원</b></span><span>미래자립교회 <b>6만 5천원</b></span></span></dd>
         </dl>
       </div>
@@ -652,7 +690,7 @@ footer p{margin:0}
         <a class="btn" href="#join">입회 안내</a>
         <a class="btn ghost" href="#timetable">시간표 보기</a>
       </div>
-      <p class="note">입회는 교회 단위로 받아요. 학생은 우리 교회 선생님·교역자께 신청해 주세요.</p>
+      <p class="note"><span>입회는 <b>교회 단위</b>로 받아요.</span> <span>학생은 <b>우리 교회 선생님·교역자</b>께 신청해 주세요.</span></p>
       <blockquote class="verse">
         <p><span class="vl"><span>“그의 안에서 건물마다 서로 연결하여</span> <span>주 안에서 성전이 되어가고</span></span> <span class="vl"><span>너희도 성령 안에서</span> <span>하나님이 거하실 처소가 되기 위하여</span></span> <span class="vl"><span>그리스도 예수 안에서</span> <span>함께 지어져 가느니라”</span></span></p>
         <cite>에베소서 2:21–22</cite>
@@ -668,11 +706,11 @@ footer p{margin:0}
     <article class="card paper essay invite rv">
       <span class="tape t0" aria-hidden="true"></span>
       <p><span>반갑습니다.</span><span>사랑하는 경남중부지방SFC 운동원 여러분!</span><span>1년 만에 다시 중고생대회가 찾아왔습니다.</span><span>그동안 평안하셨는지요?</span></p>
-      <p><span>오늘날 우리가 살아가는 세상은 개인주의가 팽배하여 함께하기보다 홀로 있는 것을 더 편하게 여기는 시대입니다.</span><span>이러한 시대 속에서 신앙마저 각자의 몫으로 여기기 쉽지만, 하나님께서는 우리를 홀로&nbsp;신앙생활하도록 부르신 것이 아니라 그리스도 안에서 한 몸 된 교회로 부르셨습니다.</span></p>
-      <p><span>교회는 서로 다른 사람들이 그리스도 안에서 한 몸을 이루어 함께 하나님을 예배하고, 복음의 사명을 감당하는 공동체입니다.</span><span>서로의 모습과 생각은 다를지라도 그 다름이 연합을 가로막는 벽이 아니라, 오히려&nbsp;서로의 부족함을 채우고 함께 아름다운 공동체를 세워가는 은혜의 조각이 됩니다.</span><span>이처럼 우리는 서로를 통해 세워지고, 함께할 때 더욱 온전한 교회로 자라갑니다.</span></p>
-      <p><span>이번 대회는 ‘흩어진 성도여, 연합하여 교회로’라는 주제로 모이게 되었습니다.</span><span>이번 대회를 통해 하나님께서 우리를 교회로 부르신 의미를 다시금 되새기고, 그리스도 안에서 서로 연결되어 함께 지어져 가는 기쁨을 누리기를 소망합니다.</span></p>
-      <p><span>사랑하는 운동원 여러분!</span><span>이번 우리의 만남이 단순히 한자리에 모이는 시간을 넘어 서로의 믿음을 돌아보고 세워주며, 교회를 향한 사랑을 더욱 깊이 회복하는 시간이 되기를 바랍니다.</span><span>흩어져 있던 우리의 발걸음이 말씀 안에서 하나 되어 하나님께서 우리에게 맡기신 복음의 사명을 함께 감당해 나갑시다.</span></p>
-      <p><span>귀한 운동원 여러분을 이번 대회에 초대합니다.</span><span>그리스도 안에서 함께 지어져 갈 우리의 만남을 기대하며 기다리겠습니다!</span></p>
+      <p><span>오늘날 우리가 살아가는 세상은 개인주의가 팽배하여 함께하기보다 홀로 있는 것을 더 편하게 여기는 시대입니다.</span><span>이러한 시대 속에서 신앙마저 각자의 몫으로 여기기 쉽지만, 하나님께서는 우리를 홀로&nbsp;신앙생활하도록 부르신 것이 아니라 <b>그리스도 안에서 한 몸 된 교회</b>로 부르셨습니다.</span></p>
+      <p><span>교회는 서로 다른 사람들이 그리스도 안에서 한 몸을 이루어 함께 하나님을 예배하고, 복음의 사명을 감당하는 공동체입니다.</span><span>서로의 모습과 생각은 다를지라도 그 다름이 연합을 가로막는 벽이 아니라, 오히려&nbsp;서로의 부족함을 채우고 함께 아름다운 공동체를 세워가는 <b>은혜의 조각</b>이 됩니다.</span><span>이처럼 우리는 서로를 통해 세워지고, <b>함께할 때 더욱 온전한 교회</b>로 자라갑니다.</span></p>
+      <p><span>이번 대회는 <span class="nw"><b>‘흩어진 성도여, 연합하여 교회로’</b>라는</span> 주제로 모이게 되었습니다.</span><span>이번 대회를 통해 하나님께서 우리를 교회로 부르신 의미를 다시금 되새기고, 그리스도 안에서 서로 연결되어 <b>함께 지어져 가는 기쁨</b>을 누리기를 소망합니다.</span></p>
+      <p><span>사랑하는 운동원 여러분!</span><span>이번 우리의 만남이 단순히 한자리에 모이는 시간을 넘어 서로의 믿음을 돌아보고 세워주며, 교회를 향한 사랑을 더욱 깊이 회복하는 시간이 되기를 바랍니다.</span><span>흩어져 있던 우리의 발걸음이 말씀 안에서 하나 되어 하나님께서 우리에게 맡기신 <b>복음의 사명</b>을 함께 감당해 나갑시다.</span></p>
+      <p><span><b class="wr">귀한 운동원 여러분을 이번 대회에 초대합니다.</b></span><span>그리스도 안에서 함께 지어져 갈 우리의 만남을 기대하며 기다리겠습니다!</span></p>
       <p class="sign">대회장 <b>박해진</b></p>
     </article>
   </div>
@@ -759,14 +797,14 @@ footer p{margin:0}
       <article class="card rv" id="p-open">
         <span class="when">1일차 14:00–16:00</span>
         <h3>개회 경건회</h3>
-        <div class="spk"><img src="yoo-jy.webp" width="240" height="240" alt="유정열 목사 사진" loading="lazy"><div><span class="tag">말씀</span><b>유정열 목사</b><span>금곡교회 담임 · 경남중부지방SFC 지도위원장</span></div></div>
+        <div class="spk"><img src="yoo-jy.webp?v=2" width="480" height="480" alt="유정열 목사 사진" loading="lazy"><div><span class="tag">말씀</span><b>유정열 목사</b><span>금곡교회 담임 · 경남중부지방SFC 지도위원장</span></div></div>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
       <article class="card paper tilt-r rv" id="p-evening">
         <span class="tape t3" aria-hidden="true"></span>
         <span class="when">1–3일차 19:00–22:00</span>
         <h3>저녁 경건회</h3>
-        <p>찬양과 말씀, 기도회로 하루를 마무리하는 시간이에요. 주강사 주영범 목사님이 말씀을 전해요.</p>
+        <p><b>찬양과 말씀, 기도회</b>로 하루를 마무리하는 시간이에요. 주강사 <b>주영범 목사님</b>이 말씀을 전해요.</p>
         <div class="main-sp">
         <img src="joo-yb.webp" width="544" height="660" alt="주영범 목사 사진" loading="lazy">
         <div>
@@ -783,50 +821,48 @@ footer p{margin:0}
       <article class="card rv" id="p-lecture">
         <span class="when">2일차 오전 10:00–12:00</span>
         <h3>전체특강</h3>
-        <p>하나님께서 우리를 교회로 부르신 이유와 공동체의 의미를 이해하고, 그리스도인에게 어떤 공동체인지 함께 알아가고, 우리가 살아가는 다양한 공동체 속에서 그리스도인으로서 어떤 모습으로 살아가는지 고민하는 시간입니다.</p>
-        <div class="spk"><img src="kim-jh.webp" width="240" height="240" alt="김지효 목사 사진" loading="lazy"><div><span class="tag">강사</span><b>김지효 목사</b><span>충청동부지부S.F.C. 책임간사</span></div></div>
+        <p><b>하나님께서 우리를 교회로 부르신 이유와 공동체의 의미</b>를 이해하고, 그리스도인에게 어떤 공동체인지 함께 알아가고, 우리가 살아가는 다양한 공동체 속에서 그리스도인으로서 어떤 모습으로 살아가는지 고민하는 시간입니다.</p>
+        <div class="spk"><img src="kim-jh.webp?v=2" width="480" height="480" alt="김지효 목사 사진" loading="lazy"><div><span class="tag">강사</span><b>김지효 목사</b><span>충청동부지부S.F.C. 책임간사</span></div></div>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
       <article class="card tilt-l rv" id="p-gospel">
         <span class="tape" aria-hidden="true"></span>
         <span class="when">2·3일차 오전 10:00–12:00</span>
         <h3>복음학교</h3>
-        <p>초신자와 복음을 잘 모르는 운동원을 위해 준비된 프로그램입니다. 복음이란 무엇인지, 예수님께서 우리를 위해 하신 사역에 관한 내용을 듣고 나누는 시간입니다.</p>
+        <p><b>초신자와 복음을 잘 모르는 운동원</b>을 위해 준비된 프로그램입니다. 복음이란 무엇인지, 예수님께서 우리를 위해 하신 사역에 관한 내용을 듣고 나누는 시간입니다.</p>
         <div class="spk"><img src="ahn-sb.webp" width="240" height="240" alt="안성복 목사 사진" loading="lazy"><div><span class="tag">강사</span><b>안성복 목사</b><span>SFC 간사</span></div></div>
-        <p class="callout">전체특강·선택특강과 같은 시간에 진행돼요. 교역자님이 운동원의 신앙 상태를 살펴보시고 입회 원서로 신청해 주세요.</p>
+        <p class="callout"><b>전체특강·선택특강과 같은 시간</b>에 진행돼요. 교역자님이 운동원의 신앙 상태를 살펴보시고 <b>입회 원서로 신청</b>해 주세요.</p>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
       <article class="card rv" id="p-elective">
         <span class="when">3일차 오전 10:00–12:00</span>
         <h3>선택특강</h3>
-        <p class="small muted">2개 강의 중 1개를 골라요.</p>
-        <ul class="sp-grid">
-      <li class="sp rv"><img src="kim-jhn.webp" width="240" height="240" alt="" loading="lazy"><span class="tag">학업과 신앙</span><span class="nm">김재훈 목사</span><span class="org">은광교회 담임</span></li>
-      <li class="sp rv"><img src="kim-gr.webp" width="240" height="240" alt="" loading="lazy"><span class="tag">연애</span><span class="nm">김규리 간사</span><span class="org">경남창원Teen-SFC 디렉터</span></li>
-    </ul>
-        <ol class="pg">
-          <li><b>학업과 신앙</b>하나님의 말씀을 기준으로 학업의 의미와 목적을 보고자 합니다. 하나님께서 우리에게 학업의 기회를 허락하신 이유를 생각하며, 하나님께서 창조하신 세상을 알아가며 우리의 지식과 재능으로 이웃을 섬기는 방법을 알아가는 시간입니다.</li>
-          <li><b>연애</b>오늘날 청소년들에게 연애는 자연스러운 관심이자 고민 중 하나입니다. 그러나 연애를 통해 자신의 외로움을 채우거나 상대방에게 사랑받는 것으로 자신의 가치를 확인하기보다, 먼저 하나님 안에서 자신의 소중함을 발견해야 합니다. 나아가 상대방을 소유하거나 의지의 대상으로 여기기보다, 서로를 존중하고 배려하며 하나님께서 기뻐하시는 사랑이 무엇인지 배워가는 시간이 되기를 바랍니다.</li>
-        </ol>
+        <p><b>2개 강의 중 1개</b>를 골라요.</p>
+        <ul class="lec">
+          <li><div class="spk"><img src="kim-jhn.webp?v=2" width="480" height="480" alt="김재훈 목사 사진" loading="lazy"><div><span class="tag">학업과 신앙</span><b>김재훈 목사</b><span>은광교회 담임</span></div></div>
+            <p>하나님의 말씀을 기준으로 <b>학업의 의미와 목적</b>을 보고자 합니다. 하나님께서 우리에게 학업의 기회를 허락하신 이유를 생각하며, 하나님께서 창조하신 세상을 알아가며 우리의 지식과 재능으로 <b>이웃을 섬기는 방법</b>을 알아가는 시간입니다.</p></li>
+          <li><div class="spk"><img src="kim-gr.webp?v=2" width="480" height="480" alt="김규리 간사 사진" loading="lazy"><div><span class="tag">연애</span><b>김규리 간사</b><span>경남창원Teen-SFC 디렉터</span></div></div>
+            <p>오늘날 청소년들에게 연애는 자연스러운 관심이자 고민 중 하나입니다. 그러나 연애를 통해 자신의 외로움을 채우거나 상대방에게 사랑받는 것으로 자신의 가치를 확인하기보다, 먼저 <b>하나님 안에서 자신의 소중함</b>을 발견해야 합니다. 나아가 상대방을 소유하거나 의지의 대상으로 여기기보다, 서로를 존중하고 배려하며 <b>하나님께서 기뻐하시는 사랑</b>이 무엇인지 배워가는 시간이 되기를 바랍니다.</p></li>
+        </ul>
         <p class="callout"><b>입회 원서에 원하는 강의 하나를 적어 주세요.</b> 선착순이라 기준 인원을 넘으면 다른 강의로 배정될 수 있어요.</p>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
       <article class="card tilt-l rv" id="p-pg">
         <span class="when">2·3일차 오후 14:00–17:00</span>
         <h3>공동체 놀이 &amp; 오후 PG</h3>
-        <p>여러 가지 활동들을 하면서 조원들과 친목을 도모하고 한마음과 한뜻을 다해 이겨나가 공동체 됨을 알고 즐겁게 중고생대회에 몰입할 수 있도록 도모하는 시간입니다.</p>
-        <p class="who">2일차는 공동체 놀이, 3일차는 오후 PG로 진행해요.</p>
+        <p>여러 가지 활동들을 하면서 조원들과 친목을 도모하고 <b>한마음과 한뜻</b>을 다해 이겨나가 <b>공동체 됨</b>을 알고 즐겁게 중고생대회에 몰입할 수 있도록 도모하는 시간입니다.</p>
+        <p class="who"><b>2일차</b>는 공동체 놀이, <b>3일차</b>는 오후 PG로 진행해요.</p>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
       <div class="mini">
-        <article class="card tilt-r rv" id="p-group"><span class="when">매일</span><h3>조별 모임</h3><p class="muted">조원들과 함께 모이는 시간이에요.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
-        <article class="card tilt-l rv" id="p-church"><span class="when">3일차 22:00–23:00</span><h3>지구별 모임</h3><p class="muted">경남중부지방SFC에 속한 4개의 지구(밀양동지구, 밀양서지구, 창녕남지구, 창녕북지구) 운동원들이 지구별로 나뉘어 함께 교제하며 하나됨을 나누는 시간입니다.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
-        <article class="card tilt-l rv" id="p-assembly"><span class="when">3일차 23:00</span><h3>정기대회</h3><p class="muted">하나님께서 사랑하시는 경남중부지방SFC 34대의 한 해를 돌아보며, 그동안 하나님께서 어떻게 역사하시고 인도하셨는지 함께 돌아보고 동시에 새롭게 세워질 35대 위원들을 선출하는 귀한 시간입니다.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
+        <article class="card tilt-r rv" id="p-group"><span class="when">매일</span><h3>조별 모임</h3><p>조원들과 함께 모이는 시간이에요.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
+        <article class="card tilt-l rv" id="p-church"><span class="when">3일차 22:00–23:00</span><h3>지구별 모임</h3><p>경남중부지방SFC에 속한 4개의 지구(<b>밀양동지구, 밀양서지구, 창녕남지구, 창녕북지구</b>) 운동원들이 지구별로 나뉘어 함께 교제하며 하나됨을 나누는 시간입니다.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
+        <article class="card tilt-l rv" id="p-assembly"><span class="when">3일차 23:00</span><h3>정기대회</h3><p>하나님께서 사랑하시는 경남중부지방SFC 34대의 한 해를 돌아보며, 그동안 하나님께서 어떻게 역사하시고 인도하셨는지 함께 돌아보고 동시에 새롭게 세워질 <b>35대 위원들을 선출</b>하는 귀한 시간입니다.</p><a class="back-tt" href="#timetable">시간표로 돌아가기</a></article>
       </div>
       <article class="card tilt-r rv" id="p-close">
         <span class="when">4일차 10:00–12:00</span>
         <h3>폐회 경건회</h3>
-        <div class="spk"><img src="jang-ms.webp" width="240" height="240" alt="장민석 목사 사진" loading="lazy"><div><span class="tag">말씀</span><b>장민석 목사</b><span>경남창원지부S.F.C. 책임간사</span></div></div>
+        <div class="spk"><img src="jang-ms.webp?v=2" width="480" height="480" alt="장민석 목사 사진" loading="lazy"><div><span class="tag">말씀</span><b>장민석 목사</b><span>경남창원지부S.F.C. 책임간사</span></div></div>
         <a class="back-tt" href="#timetable">시간표로 돌아가기</a>
       </article>
     </div>
@@ -837,7 +873,7 @@ footer p{margin:0}
 <section class="sec" id="songs" aria-labelledby="songs-h">
   <div class="wrap">
     <div class="sec-head"><h2 class="strip" id="songs-h">찬양 리스트 ♪</h2></div>
-    <p class="prog-lead">대회 때 함께 부를 찬양이에요. 미리 듣고 와서 함께 찬양해요!</p>
+    <p class="prog-lead">대회 때 함께 부를 찬양이에요. <b>미리 듣고 와서</b> 함께 찬양해요!</p>
     <div class="card paper sl-card rv">
       <span class="tape t2" aria-hidden="true"></span>
       <div class="sl-yt"><a class="btn yt" href="https://www.youtube.com/playlist?list=PLQQXQUpNwLkc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#e62117" d="M9.7 15.1V8.9L15.5 12z"/></svg>유튜브 플레이리스트로 듣기<span class="sr-only"> (새 창)</span></a></div>
@@ -858,21 +894,21 @@ footer p{margin:0}
 <section class="sec" id="join" aria-labelledby="join-h">
   <div class="wrap">
     <div class="sec-head"><h2 class="strip" id="join-h">입회 안내</h2>
-      <p class="sec-sub">입회는 <b>교회 단위</b>예요. 각 교회 교역자님(또는 담당 교사)이 원서를 작성해 보내요.</p></div>
+      <p class="sec-sub">입회는 <b>교회 단위</b>예요. 각 교회 <b>교역자님(또는 담당 교사)</b>이 원서를 작성해 보내요.</p></div>
 
     <ul class="fees rv" aria-label="입회비">
       <li><span class="n">선입회</span><span class="p">8만 5천원</span><span class="s">~1. 5(화)</span></li>
       <li><span class="n">당일입회</span><span class="p">9만원</span><span class="s">1. 6(수)부터</span></li>
       <li><span class="n">미래자립교회</span><span class="p">6만 5천원</span><span class="s">&nbsp;</span></li>
     </ul>
-    <p class="foot">※ 상주하시는 교사·교역자도 같은 금액이에요.</p>
+    <p class="foot">※ <b>상주하시는 교사·교역자도 같은 금액</b>이에요.</p>
 
     <div class="card paper period rv">
       <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
       <div>
         <h3>선입회 기간</h3>
         <p><b>2026. 12. 22(화) – 2027. 1. 5(화)</b></p>
-        <p class="small"><span class="warn">선입회 기간 이후</span> 입금은 모두 당일입회(9만원)로 분류돼요.</p>
+        <p class="small"><span class="warn">선입회 기간 이후</span> 입금은 모두 <b>당일입회(9만원)</b>로 분류돼요.</p>
       </div>
     </div>
 
@@ -883,7 +919,7 @@ footer p{margin:0}
       <ol class="substeps">
         <li>
           <h4>입회원서를 내려받아요</h4>
-          <p>아래 공지 글에서 한글(.hwp)이나 엑셀(.xlsx) 원서를 내려받을 수 있어요.</p>
+          <p>아래 공지 글에서 <b>한글(.hwp)이나 엑셀(.xlsx) 원서</b>를 내려받을 수 있어요.</p>
           <a class="btn" href="https://blog.naver.com/gyeongjungji_sfc/224491807281" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>입회 원서 받으러 가기<span class="sr-only"> (새 창)</span></a>
         </li>
@@ -893,10 +929,10 @@ footer p{margin:0}
             <summary>작성 유의사항 5가지 보기</summary>
             <ol>
               <li>원서 작성 방법을 잘 읽고 양식에 맞게 작성해 주세요.</li>
-              <li>선택특강(학업과 신앙, 연애) 중 원하는 강의를 한 가지만 골라 적어 주세요. 선착순이라 다른 강의로 배정될 수 있어요.</li>
-              <li>복음학교는 아직 세례를 받지 않은 초신자나, 세례를 받았어도 복음을 잘 모르는 운동원을 위한 시간이에요. 필요한 운동원을 신청해 주세요.</li>
-              <li>교역자·교사가 상주하시면 학년란에 ‘교역자’라고 적어 주세요.</li>
-              <li>도움이 필요한 운동원이 있으면 ‘특이사항’ 칸에 적거나 미리 연락해 주세요.</li>
+              <li>선택특강(학업과 신앙, 연애) 중 원하는 강의를 <b>한 가지만</b> 골라 적어 주세요. 선착순이라 다른 강의로 배정될 수 있어요.</li>
+              <li><b>복음학교</b>는 아직 세례를 받지 않은 초신자나, 세례를 받았어도 복음을 잘 모르는 운동원을 위한 시간이에요. 필요한 운동원을 신청해 주세요.</li>
+              <li>교역자·교사가 상주하시면 학년란에 <b>‘교역자’</b>라고 적어 주세요.</li>
+              <li>도움이 필요한 운동원이 있으면 <b>‘특이사항’</b> 칸에 적거나 미리 연락해 주세요.</li>
             </ol>
           </details>
         </li>
@@ -916,7 +952,7 @@ footer p{margin:0}
             <p class="small muted" style="margin:8px 0 0">메일 앱이 열리면 제목은 자동으로 들어가요. <b>원서 파일 첨부는 직접</b> 해 주세요.</p>
           </div>
 
-          <p style="margin-top:12px">받는 주소</p>
+          <p style="margin-top:12px"><b>받는 주소</b></p>
           <div class="addr-row"><span class="v">gnjb_sfc@naver.com</span><button type="button" class="btn ghost sm" data-copy="gnjb_sfc@naver.com" data-msg="메일 주소를 복사했어요">주소 복사</button></div>
         </li>
         <li>
@@ -973,9 +1009,9 @@ footer p{margin:0}
       <span class="tape t3" aria-hidden="true"></span>
       <h3>환불 · 변경</h3>
       <ul class="dots">
-        <li><span class="warn">1월 5일(화)까지</span> 요청하면 100% 환불해 드려요. 그 이후에는 준비비를 제외한 35,000원만 환불해 드려요.</li>
-        <li>선입회 기간 이후의 환불은 대회 둘째 날(20일, 수) 점심에만 가능해요. 교역자님이나 선생님께서 시간에 맞춰 방문해 주세요.</li>
-        <li>입회한 운동원이 불참하면 같은 교회 안에서 대체입회가 가능해요.</li>
+        <li><span class="warn">1월 5일(화)까지</span> 요청하면 <b>100% 환불</b>해 드려요. 그 이후에는 준비비를 제외한 <b>35,000원만 환불</b>해 드려요.</li>
+        <li>선입회 기간 이후의 환불은 <b>대회 둘째 날(20일, 수) 점심에만</b> 가능해요. 교역자님이나 선생님께서 시간에 맞춰 방문해 주세요.</li>
+        <li>입회한 운동원이 불참하면 <b>같은 교회 안에서 대체입회</b>가 가능해요.</li>
       </ul>
     </article>
     <p class="foot">원문 안내: <a href="https://blog.naver.com/gyeongjungji_sfc/224491807281" target="_blank" rel="noopener">경남중부지방SFC 네이버 블로그 공지<span class="sr-only"> (새 창)</span> ↗</a></p>
@@ -991,11 +1027,11 @@ footer p{margin:0}
       <span class="tape" aria-hidden="true"></span>
       <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>당일 도착하면</h3>
       <ul class="dots">
-        <li>입회 장소는 가음정교회당 비전센터 1층 도서관이에요.</li>
+        <li>입회 장소는 <b>가음정교회당 비전센터 1층 도서관</b>이에요.</li>
         <li>입회는 <span class="warn">19일(화) 14시에 마감</span>돼요. 꼭 시간을 지켜 주세요.</li>
-        <li>14시 이후 도착한 교회는 본부(가음정교회당 지하 2층 SFC사무실)로 와서 입회해 주세요.</li>
-        <li>교회 차량은 준비위원의 안내에 따라 주차해 주세요.</li>
-        <li>상주하시는 교역자께서도 함께 선입회를 부탁드려요.</li>
+        <li>14시 이후 도착한 교회는 <b>본부(가음정교회당 지하 2층 SFC사무실)</b>로 와서 입회해 주세요.</li>
+        <li>교회 차량은 <b>준비위원의 안내</b>에 따라 주차해 주세요.</li>
+        <li>상주하시는 교역자께서도 함께 <b>선입회</b>를 부탁드려요.</li>
       </ul>
     </article>
 
@@ -1027,7 +1063,7 @@ footer p{margin:0}
         <li><b>본부</b><span>지하 2층 SFC사무실</span></li>
         <li><b>주차</b><span>준비위원 안내에 따라 주차</span></li>
       </ul>
-      <p class="callout ent">1월 19일(화) 13:00–14:00 비전센터 1층 도서관에서 입회해요.</p>
+      <p class="callout ent"><b>1월 19일(화) 13:00–14:00</b> 비전센터 1층 도서관에서 입회해요.</p>
     </article>
     </div>
   </div>
@@ -1041,26 +1077,26 @@ footer p{margin:0}
       <span class="no" aria-hidden="true">01</span>
       <h3>중고생대회를 위해 기도해주세요.</h3>
       <ul>
-        <li>제34회 경남중부지방S.F.C. 중고생대회의 모든 과정을 하나님께서 주관하여 주시고 하나님만 영광 받으시며, 하나님만이 드러나는 중고생 대회가 되게 하소서.</li>
-        <li>대회가 진행되는 모든 과정 가운데 안전을 지켜주셔서 은혜 가운데 진행되도록 인도하소서.</li>
+        <li>제34회 경남중부지방S.F.C. 중고생대회의 모든 과정을 하나님께서 주관하여 주시고 하나님만 영광 받으시며, <b>하나님만이 드러나는 중고생 대회</b>가 되게 하소서.</li>
+        <li>대회가 진행되는 모든 과정 가운데 <b>안전</b>을 지켜주셔서 은혜 가운데 진행되도록 인도하소서.</li>
       </ul>
     </article>
     <article class="card tilt-r rv" style="margin-top:30px">
       <span class="no" aria-hidden="true">02</span>
       <h3>강사를 위해 기도해주세요.</h3>
       <ul>
-        <li>말씀을 전하시는 주영범 목사님께 영육간의 강건함을 허락하셔서 바른 말씀이 증거되게 하소서</li>
-        <li>전체특강과 복음학교, 선택특강을 맡으신 강사님들께 지혜와 능력을 더하셔서 모든 운동원들이 하나님의 말씀을 바르게 알고 말씀에 순종하는 삶을 살아갈 수 있도록 도와주소서.</li>
-        <li>찬양팀, 준비위원 등 모든 섬김 가운데 섬김의 기쁨을 허락해주셔서 이들을 통해 그리스도의 사랑이 드러나게 하소서.</li>
+        <li>말씀을 전하시는 <b>주영범 목사님</b>께 <b>영육간의 강건함</b>을 허락하셔서 바른 말씀이 증거되게 하소서</li>
+        <li>전체특강과 복음학교, 선택특강을 맡으신 강사님들께 <b>지혜와 능력</b>을 더하셔서 모든 운동원들이 하나님의 말씀을 바르게 알고 말씀에 순종하는 삶을 살아갈 수 있도록 도와주소서.</li>
+        <li>찬양팀, 준비위원 등 모든 섬김 가운데 <b>섬김의 기쁨</b>을 허락해주셔서 이들을 통해 그리스도의 사랑이 드러나게 하소서.</li>
       </ul>
     </article>
     <article class="card tilt-l rv" style="margin-top:30px">
       <span class="no" aria-hidden="true">03</span>
       <h3>운동원들과 교회를 위해 기도해주세요.</h3>
       <ul>
-        <li>경남중부지방SFC 운동원들이 중고생대회를 통해 하나님을 인격적으로 만나고, 하나님과의 교제를 누리며 살아가게 하소서.</li>
-        <li>세상의 분주함 속에 지쳐있는 이들이 살아 있고 역사하시는 하나님의 말씀으로 새 힘을 얻어 믿음 위에 굳게 서게 하소서.</li>
-        <li>경남중부지방에 속한 개체교회가 하나님의 말씀으로 회복되어 서로 사랑함으로 하나되게 하소서.</li>
+        <li>경남중부지방SFC 운동원들이 중고생대회를 통해 <b>하나님을 인격적으로 만나고</b>, 하나님과의 교제를 누리며 살아가게 하소서.</li>
+        <li>세상의 분주함 속에 지쳐있는 이들이 살아 있고 역사하시는 하나님의 말씀으로 <b>새 힘</b>을 얻어 <b>믿음 위에 굳게 서게</b> 하소서.</li>
+        <li>경남중부지방에 속한 개체교회가 하나님의 말씀으로 회복되어 <b>서로 사랑함으로 하나되게</b> 하소서.</li>
       </ul>
     </article>
   </div>
